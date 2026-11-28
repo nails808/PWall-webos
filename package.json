@@ -1,0 +1,12 @@
+{
+  "name": "pwall-webos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWall webOS IPK builder",
+  "scripts": {
+    "package": "ares-package webapp -o dist"
+  },
+  "devDependencies": {
+    "@webos-tools/cli": "^3.2.1"
+  }
+}

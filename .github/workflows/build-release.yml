@@ -1,0 +1,58 @@
+name: Build & Release IPK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Package IPK
+        run: |
+          mkdir -p dist
+          # Prefer official ares-package; fall back to local packer
+          if npm install -g @webos-tools/cli && ares-package webapp -o dist; then
+            IPK=$(ls dist/*.ipk | head -1)
+            cp "$IPK" dist/PWall.ipk
+          else
+            echo "ares-package unavailable — using scripts/pack-ipk.sh"
+            chmod +x scripts/pack-ipk.sh
+            bash scripts/pack-ipk.sh webapp dist
+          fi
+          ls -lh dist/
+
+      - name: Create / Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: PWall webOS Latest
+          body: |
+            **PWall for webOS (LG TV)**
+            - Search → shuffle play Pornhub matching videos
+            - Right = next, Left = previous, Back = search / exit
+            - Fullscreen, minimal UI
+
+            Install (Dev Mode):
+            ```
+            ares-install PWall.ipk
+            ```
+            Or copy the IPK to a USB and install via Home+ / App Manager tools.
+          files: dist/PWall.ipk
+          draft: false
+          prerelease: false
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

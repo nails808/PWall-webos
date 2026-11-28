@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>PWall</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="hls.min.js"></script>
+</head>
+<body>
+  <div id="search" class="panel">
+    <h1>PWall</h1>
+    <p class="hint">Search · shuffle · fullscreen</p>
+    <input id="q" type="text" placeholder="Search term…" autocomplete="off" spellcheck="false" />
+    <button id="go">Play</button>
+    <p id="status" class="status"></p>
+  </div>
+
+  <div id="player" class="panel hidden">
+    <video id="vid" playsinline webkit-playsinline></video>
+    <div id="overlay"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
